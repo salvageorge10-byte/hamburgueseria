@@ -1,0 +1,86 @@
+/* motion-kit.css · crear-web
+ * Solo la mecánica de los efectos. Colores, tipografías y formas salen del sitio:
+ * definir --mk-accent, --mk-ink y --mk-paper en :root de styles.css.
+ */
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body { transition: none; }
+
+/* Grano de papel / película sobre toda la página (opcional) */
+.mk-grain {
+  position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Cursor propio: solo con mouse */
+.mk-cursor {
+  position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none;
+  width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
+  border: 2px solid var(--mk-accent, currentColor); opacity: 0;
+  transition: width .3s, height .3s, margin .3s, opacity .3s;
+}
+.mk-cursor.is-on { opacity: .8; }
+.mk-cursor.is-big { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+@media (hover: none) { .mk-cursor { display: none; } }
+
+.mk-pop {
+  position: fixed; z-index: 100; pointer-events: none; border-radius: 50%;
+  background: var(--mk-accent, currentColor); opacity: .8;
+}
+
+/* Nav que se esconde */
+[data-autohide] { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+[data-autohide].is-hidden { transform: translateY(-110%); }
+
+/* Título por letras: el clip evita que se vean las letras antes de subir */
+[data-split-chars] { display: inline-block; clip-path: inset(-20% -10% -5% -10%); }
+.mk-ch { display: inline-block; will-change: transform; }
+
+/* Partículas: la forma concreta (burbuja, chispa, hoja, confite) la define el sitio */
+.mk-particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.mk-particle { position: absolute; border-radius: 50%; background: var(--mk-accent, currentColor); opacity: .25; }
+
+/* Marquesina */
+[data-marquee] { overflow: hidden; white-space: nowrap; }
+.mk-marquee-inner { display: inline-flex; will-change: transform; }
+
+/* Paneles apilados */
+[data-stack] { display: grid; gap: 4vh; }
+[data-stack] > * { position: sticky; top: calc(10vh + var(--i, 0) * 14px); transform-origin: 50% 0; }
+.mk-stack-img { overflow: hidden; }
+.mk-stack-img > * { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Galería horizontal */
+[data-hscroll] { overflow: hidden; }
+.mk-h-track { display: flex; align-items: center; gap: 4vw; width: max-content; height: 100vh; padding: 0 6vw; }
+.mk-h-img { overflow: hidden; }
+.mk-h-img img { width: 116%; max-width: none; margin-left: -8%; height: 100%; object-fit: cover; display: block; }
+/* Sin JS, con movimiento reducido o data-hscroll="desktop" en el celular: carrusel nativo con snap */
+html:not(.js-motion) .mk-h-track, .mk-h-native .mk-h-track {
+  width: auto; height: auto; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 80px 16px 40px; scrollbar-width: none;
+}
+html:not(.js-motion) .mk-h-track::-webkit-scrollbar, .mk-h-native .mk-h-track::-webkit-scrollbar { display: none; }
+html:not(.js-motion) .mk-h-track > *, .mk-h-native .mk-h-track > * { scroll-snap-align: start; flex: 0 0 auto; }
+html:not(.js-motion) .mk-h-img img, .mk-h-native .mk-h-img img { width: 100%; margin-left: 0; }
+
+/* Zoom desde círculo */
+[data-zoom] { position: relative; height: 100vh; overflow: hidden; display: grid; place-items: center; }
+.mk-zoom-media { position: absolute; inset: 0; }
+.mk-zoom-media img { width: 100%; height: 100%; object-fit: cover; }
+.mk-zoom-copy { position: relative; text-align: center; padding: 0 16px; }
+
+/* Párrafo palabra por palabra */
+.mk-w { display: inline; }
+
+/* Movimiento reducido: nada se queda escondido ni pineado */
+@media (prefers-reduced-motion: reduce) {
+  [data-split-chars] { clip-path: none; }
+  [data-stack] > * { position: relative; top: 0; }
+  .mk-cursor, .mk-particles { display: none; }
+}

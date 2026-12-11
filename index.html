@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hamburguesería</title>
+<meta name="description" content="">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="">
+<meta property="og:description" content="">
+<meta property="og:image" content="img/chato-doble.webp">
+<meta name="theme-color" content="#14100E">
+<link rel="icon" href="img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Outfit:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero-sm.webp 560w, img/hero.webp 945w" imagesizes="(max-width: 760px) 96vw, 42vw" fetchpriority="high">
+<link rel="stylesheet" href="motion-kit.css?v=1">
+<link rel="stylesheet" href="styles.css?v=1">
+<script>document.documentElement.classList.add('js')</script>
+<script src="datos.js?v=1"></script>
+</head>
+<body>
+
+<a class="saltar" href="#carta">Saltar a la carta</a>
+
+<header class="nav" data-autohide>
+  <a class="nav__marca" href="#inicio">
+    <img data-n="logo" width="44" height="44" alt="">
+    <span><span data-n="nombre"></span><small data-n="apellido"></small></span>
+  </a>
+  <nav class="nav__links" aria-label="Principal">
+    <a href="#carta">La carta</a>
+    <a href="#smash">Cómo la hacemos</a>
+    <a href="#resenas" data-si="resenas">Reseñas</a>
+    <a href="#local">El local</a>
+  </nav>
+  <div class="nav__acciones">
+    <a class="nav__tel" data-wa target="_blank" rel="noopener" data-n="telefono"></a>
+    <button class="carrito-btn" type="button" data-abrir-carrito aria-label="Ver carrito">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11h10.8l2-8H6.4"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>
+      <span class="carrito-n" hidden>0</span>
+    </button>
+    <a class="btn btn--chico" data-wa="pedido" target="_blank" rel="noopener">Pedir <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a>
+  </div>
+  <button class="nav__menu" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú"><i></i><i></i></button>
+</header>
+
+<div class="menu-movil" id="menu-movil" hidden>
+  <a href="#carta">La carta</a>
+  <a href="#smash">Cómo la hacemos</a>
+  <a href="#resenas" data-si="resenas">Reseñas</a>
+  <a href="#local">El local</a>
+  <a data-wa="pedido" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+  <p><span data-n="direccionCompleta"></span><br><span data-n="horario"></span></p>
+</div>
+
+<main>
+
+<!-- ENTRADA: la burger, delante de la marca -->
+<section class="hero" id="inicio" data-bg="fondo" data-fg="claro">
+  <p class="neon hero__neon" data-intro data-n="frase"></p>
+  <div class="hero__escena">
+    <h1>
+      <span class="hero__marca" data-split-chars data-n="nombre"></span>
+      <span class="hero__que" data-n="queVende"></span>
+    </h1>
+    <img class="hero__burger" fetchpriority="high" alt="">
+    <span class="hero__rotulo" data-intro><span data-n="hero.nombre"></span><small data-n="hero.detalle"></small></span>
+  </div>
+  <div class="hero__acciones" data-intro>
+    <a class="btn" data-wa="pedido" target="_blank" rel="noopener">Hacé tu pedido <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a>
+    <a class="btn btn--linea" href="#carta">Ver la carta</a>
+  </div>
+  <div class="hero__pie" data-fade-out>
+    <p class="hero__abierto"><i aria-hidden="true"></i><span data-n="horario"></span></p>
+    <p data-n="direccionCompleta"></p>
+    <a href="#resenas" class="hero__google" data-si="resenas"><b data-n="google.nota"></b> <span class="estrellas" aria-hidden="true">★★★★★</span> <span data-n="google.cantidad"></span> reseñas en Google</a>
+  </div>
+</section>
+
+<div class="cinta" data-marquee="26" aria-hidden="true">
+  <div class="mk-marquee-inner"></div>
+</div>
+
+<!-- CARTA: se arma desde datos.js -->
+<section class="carta" id="carta" data-bg="#FFFFFF" data-fg="fondo">
+  <div class="carta__cabeza">
+    <h2 data-n="carta.titulo"></h2>
+    <p data-n="carta.bajada"></p>
+  </div>
+  <nav class="apartados" aria-label="Apartados de la carta"></nav>
+  <div class="carta__apartados"></div>
+  <div class="carta__pie">
+    <p data-n="carta.pie"></p>
+    <a class="btn btn--claro" data-wa="consulta" target="_blank" rel="noopener">Escribinos por WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<!-- MOMENTO ESTRELLA: el smash -->
+<section class="smash" id="smash" data-bg="acento" data-fg="fondo">
+  <div class="smash__cabeza">
+    <h2 data-n="smash.titulo"></h2>
+    <p data-n="smash.bajada"></p>
+  </div>
+
+  <div class="smash__escena">
+    <svg class="smash__svg" viewBox="0 0 600 420" role="img" aria-labelledby="smash-titulo">
+      <title id="smash-titulo">Una bolita de carne se aplasta en la plancha, recibe el cheddar y termina en el pan</title>
+      <g class="s-calor" fill="none" stroke="var(--noche)" stroke-width="5" stroke-linecap="round" opacity=".55">
+        <path d="M200 300c-10-16 10-26 0-42"/><path d="M300 300c-10-16 10-26 0-42"/><path d="M400 300c-10-16 10-26 0-42"/>
+      </g>
+      <g class="s-humo" fill="var(--blanco)" opacity="0">
+        <circle cx="230" cy="250" r="18"/><circle cx="260" cy="226" r="24"/><circle cx="340" cy="232" r="22"/><circle cx="372" cy="252" r="16"/>
+      </g>
+      <rect x="60" y="318" width="480" height="34" rx="6" fill="var(--noche)"/>
+      <rect x="60" y="352" width="480" height="14" fill="var(--noche-2)"/>
+      <path class="s-pan-abajo" d="M215 316h170a8 8 0 0 1-8 18H223a8 8 0 0 1-8-18Z" fill="#F7A93B" stroke="var(--noche)" stroke-width="5" opacity="0"/>
+      <g class="s-carne">
+        <ellipse class="s-bola" cx="300" cy="276" rx="44" ry="42" fill="#6B2A16" stroke="var(--noche)" stroke-width="5"/>
+      </g>
+      <path class="s-cheddar" d="M222 292h156l-10 14c-4 6-10 6-13 0l-5-8-8 22c-3 7-11 7-12 0l-4-14-9 10c-5 5-12 3-12-4l-3-20H232Z" fill="#FFC629" stroke="var(--noche)" stroke-width="5" stroke-linejoin="round" opacity="0"/>
+      <g class="s-pan-arriba" opacity="0">
+        <path d="M212 290c0-48 40-70 88-70s88 22 88 70Z" fill="#F7A93B" stroke="var(--noche)" stroke-width="5"/>
+        <g fill="var(--blanco)"><ellipse cx="270" cy="246" rx="5" ry="3"/><ellipse cx="300" cy="236" rx="5" ry="3"/><ellipse cx="330" cy="248" rx="5" ry="3"/><ellipse cx="290" cy="262" rx="5" ry="3"/><ellipse cx="318" cy="266" rx="5" ry="3"/></g>
+      </g>
+      <g class="s-espatula">
+        <rect x="240" y="150" width="120" height="16" rx="3" fill="#C9C2C6" stroke="var(--noche)" stroke-width="5"/>
+        <rect x="292" y="60" width="16" height="92" fill="var(--noche)"/>
+        <rect x="276" y="40" width="48" height="30" rx="8" fill="var(--noche)"/>
+      </g>
+      <text class="s-tsss" x="420" y="200" font-family="Permanent Marker, cursive" font-size="40" fill="var(--blanco)" opacity="0">tsss</text>
+    </svg>
+    <ol class="pasos" aria-label="Pasos"></ol>
+  </div>
+
+  <div class="smash__fotos"></div>
+</section>
+
+<!-- RESEÑAS (Google) -->
+<section class="resenas" id="resenas" data-bg="fondo" data-fg="claro" data-si="resenas">
+  <div class="resenas__cabeza">
+    <p class="neon">Reseñas de nuestros clientes</p>
+    <h2>Lo dicen ellos</h2>
+  </div>
+  <div class="resenas__cuerpo">
+    <a class="resumen" target="_blank" rel="noopener">
+      <b class="resumen__titulo" data-n="google.titulo"></b>
+      <span class="resumen__nota"><span data-n="google.nota"></span><span class="estrellas estrellas--parcial" aria-hidden="true">★★★★★</span></span>
+      <span class="resumen__base">A base de <span data-n="google.cantidad"></span> reseñas</span>
+      <svg class="google" viewBox="0 0 74 24" aria-label="Google"><text x="0" y="19" font-family="Outfit, sans-serif" font-weight="600" font-size="22"><tspan fill="#4285F4">G</tspan><tspan fill="#EA4335">o</tspan><tspan fill="#FBBC05">o</tspan><tspan fill="#4285F4">g</tspan><tspan fill="#34A853">l</tspan><tspan fill="#EA4335">e</tspan></text></svg>
+    </a>
+    <div class="resenas__ventana">
+      <ul class="resenas__tira" aria-label="Reseñas de Google"></ul>
+    </div>
+    <p class="resenas__hint" aria-hidden="true">Deslizá para ver más <span>→</span></p>
+  </div>
+</section>
+
+<!-- EL LOCAL -->
+<section class="local" id="local" data-bg="amarillo" data-fg="fondo">
+  <div class="local__texto">
+    <h2 data-n="local.titulo"></h2>
+    <p class="local__voz" data-reveal-words data-n="local.voz"></p>
+    <div class="local__datos">
+      <p><b data-n="direccion"></b><span data-n="barrio"></span> <a class="subrayado" data-n-href="mapa" target="_blank" rel="noopener">Cómo llegar</a></p>
+      <p><b data-n="horario"></b></p>
+      <p><b data-n="modos"></b><a class="subrayado" data-wa target="_blank" rel="noopener" data-n="telefono"></a></p>
+    </div>
+  </div>
+  <div class="local__fotos"></div>
+</section>
+
+</main>
+
+<footer class="pie" data-bg="fondo" data-fg="claro">
+  <div class="pie__cierre">
+    <div class="pie__texto">
+      <p class="neon pie__neon" data-lines><span data-n="frase"></span><span data-n="frase2"></span></p>
+      <p class="pie__sub" data-n="cierre.texto"></p>
+      <div class="pie__botones">
+        <a class="btn btn--grande" data-wa="pedido" target="_blank" rel="noopener">Pedí por WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a>
+        <a class="btn btn--linea btn--grande" href="#carta">Ver la carta</a>
+      </div>
+    </div>
+    <figure class="pie__vaso"><img loading="lazy" alt=""></figure>
+  </div>
+  <div class="pie__datos">
+    <img data-n="logo" width="64" height="64" alt="" loading="lazy">
+    <p><span data-n="direccion"></span><br><span data-n="barrio"></span></p>
+    <p data-n="horario"></p>
+    <p><a data-wa target="_blank" rel="noopener" data-n="telefono"></a><br><a class="pie__ig" target="_blank" rel="noopener"></a></p>
+  </div>
+  <p class="pie__zek">Web de ejemplo hecha por <a href="https://www.zekwebs.site" target="_blank" rel="noopener">ZEK</a></p>
+</footer>
+
+<a class="wsp" data-wa="pedido" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4Z"/></svg>
+</a>
+
+<script defer src="armar.js?v=1"></script>
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script>if(matchMedia("(pointer:fine)").matches)document.write('<script defer src="vendor/lenis.min.js"><\/script>')</script>
+<script defer src="motion-kit.js?v=1"></script>
+<script defer src="carrito.js?v=1"></script>
+<script defer src="main.js?v=1"></script>
+</body>
+</html>
